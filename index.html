@@ -9,12 +9,12 @@
 
 <!-- Link preview (WhatsApp, iMessage, etc.).
      Once the site is live, replace "images/share.jpg" with the full address,
-     e.g. https://your-domain.com/images/share.jpg – WhatsApp needs the full URL. -->
+     e.g. https://sophiemitko.com/images/share.jpg – WhatsApp needs the full URL. -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sophie & Dimitar">
 <meta property="og:description" content="Save the date – 14th of August 2027, Hyatt Regency, Pravets">
-<meta property="og:url" content="https://sophieccb.github.io/sophie-mitko-wedding/">
-<meta property="og:image" content="https://sophieccb.github.io/sophie-mitko-wedding/images/share.jpg">
+<meta property="og:url" content="https://sophiemitko.com/">
+<meta property="og:image" content="https://sophiemitko.com/images/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -729,7 +729,6 @@
     if (window.refreshCountdown) window.refreshCountdown();
     document.querySelectorAll(".lang button").forEach(b =>
       b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
-    try { localStorage.setItem("lang", lang); } catch (e) {}
   }
   // Switching language: text blurs and fades out, swaps while hidden, then drifts back into focus
   let swapping = false;
@@ -745,8 +744,20 @@
     }, 380);
   }
   document.querySelectorAll(".lang button").forEach(b =>
-    b.addEventListener("click", () => switchLang(b.dataset.lang)));
-  try { if (localStorage.getItem("lang") === "bg") setLang("bg"); } catch (e) {}
+    b.addEventListener("click", () => {
+      switchLang(b.dataset.lang);
+      // remember only a language the guest picked themselves
+      try { localStorage.setItem("lang", b.dataset.lang); } catch (e) {}
+    }));
+  // First visit: Bulgarian if the device is set to Bulgaria's time zone, English everywhere else.
+  // A language the guest picked before always wins.
+  (function initialLang() {
+    let saved = null, inBulgaria = false;
+    try { saved = localStorage.getItem("lang"); } catch (e) {}
+    try { inBulgaria = Intl.DateTimeFormat().resolvedOptions().timeZone === "Europe/Sofia"; } catch (e) {}
+    const start = saved === "bg" || saved === "en" ? saved : (inBulgaria ? "bg" : "en");
+    if (start === "bg") setLang("bg");
+  })();
 
   // ---- R.S.V.P. form ----
   // Where replies are sent: your Google Sheet's Apps Script "Web app URL"
