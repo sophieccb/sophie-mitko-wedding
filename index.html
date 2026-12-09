@@ -191,7 +191,7 @@
   }
 
   .frame {
-    position: relative; width: 400px; max-width: 100%; aspect-ratio: 975/1301; flex-shrink: 0;
+    position: relative; width: 420px; max-width: 100%; aspect-ratio: 975/1301; flex-shrink: 0;
     container-type: inline-size;   /* lets the text scale with the frame */
   }
   .frame > img { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -207,8 +207,9 @@
   .frame-text h2 { font-size: 9cqw; margin-bottom: 4cqw; }
   .frame-text p + p { margin-top: 3cqw; }
   .frame-text .btn { margin-top: 5cqw; font-size: 4.75cqw; padding: 2.5cqw 6cqw 3cqw; }
-  html:lang(bg) .frame-text { font-size: 4cqw; }
-  html:lang(bg) .frame-text h2 { font-size: 6cqw; }
+  /* Bulgarian runs longer: slightly smaller type, title dropped a little lower into the wider part of the ribbon */
+  html:lang(bg) .frame-text { font-size: 3.8cqw; padding-top: 27%; }
+  html:lang(bg) .frame-text h2 { font-size: 5.4cqw; }
 
   /* ---------- Itinerary timeline ---------- */
   .timeline {
@@ -371,11 +372,11 @@
     .illus { height: calc(var(--h) * .82); }
     /* Ribbon frame grows past the screen edges so it never covers the text */
     .std { overflow-x: clip; }
-    .frame { width: 140vw; max-width: none; }
+    .frame { width: 147vw; max-width: none; }
     /* the frame overflows the screen here, so size text to the screen (vw), not the frame */
     .frame-text { padding: 14% calc(20vw + 22px) 4%; font-size: 4.4vw; }
     .frame-text h2 { font-size: 8.2vw; margin-bottom: 7vw; }
-    html:lang(bg) .frame-text { font-size: 4.1vw; }
+    html:lang(bg) .frame-text { font-size: 4.1vw; padding-top: 14%; }
     html:lang(bg) .frame-text h2 { font-size: 6.2vw; }
     .frame-text p + p { margin-top: 5vw; }
     .frame-text .btn { font-size: 4.6vw; margin-top: 9vw; padding: 2.6vw 6vw 3vw; }
@@ -509,7 +510,7 @@
 
   <h3 data-i18n="abroad_title">Arriving from abroad</h3>
   <p data-i18n="abroad_1">For those travelling from outside the country, thank you so much for making the extra effort to join us on our special day. We appreciate it tremendously!</p>
-  <p data-i18n="abroad_2">Sofia Airport is the closest airport to the venue, which always has taxis to take you wherever you’re staying. <a href="#contacts">Contact Mitko</a> if you need special arrangements.</p>
+  <p data-i18n="abroad_2">Sofia Airport is the closest airport to the venue, and there is always transport there to take you to wherever you’re staying. <a href="#contacts">Contact Mitko</a> if you need special arrangements.</p>
 
   <h3 data-i18n="acc_title">Accommodation</h3>
   <p data-i18n="acc_1">We recommend staying at the Hyatt Regency itself, where the wedding and reception will take place. <a href="#" class="todo-link">Click here</a> to book.</p>
@@ -526,7 +527,7 @@
   <h2 id="misc-title" data-i18n="misc_title">Miscellaneous</h2>
 
   <h3 data-i18n="gifts_title">Gifts</h3>
-  <p data-i18n="gifts_body">We live abroad, so we can’t take anything with us. Therefore, cash is much preferred. Please no flowers!</p>
+  <p data-i18n="gifts_body">We live abroad, so big, bulky presents might prove difficult for us. Please no flowers!</p>
 
   <h3 id="contacts" data-i18n="q_title">Questions?</h3>
   <p><span data-i18n="q_sophie">Sophie’s WhatsApp:</span> <a href="https://wa.me/447774006563" target="_blank" rel="noopener">+44&nbsp;7774&nbsp;006563</a><br>
@@ -654,13 +655,13 @@
     dress_body: "Официално облекло. Цветовете на сватбата са пастелно синьо и жълто, но не е задължително да се придържате към тях. Най-важното е да се чувствате красиви и удобно!",
     travel_title: "Пътуване",
     abroad_title: "Пристигане от чужбина",
-    abroad_1: "На всички, които идват от чужбина – огромно благодарим, че ще изминете целия този път, за да бъдете с нас в този специален ден. Това означава много за нас!",
-    abroad_2: "Летище София е най-близкото летище до мястото на сватбата и там винаги има таксита, които да ви откарат до мястото, където сте отседнали. <a href=\"#contacts\">Свържете се с Митко</a>, ако имате нужда от помощ с транспорта.",
+    abroad_1: "На всички, които идват от чужбина – огромно благодаря, че ще изминете целия този път, за да бъдете с нас в този специален ден. Това означава много за нас!",
+    abroad_2: "Летище София е най-близкото летище до мястото на сватбата и там винаги има транспорт, който да ви откара до мястото, където сте отседнали. <a href=\"#contacts\">Свържете се с Митко</a>, ако имате нужда от помощ с транспорта.",
     acc_title: "Настаняване",
     acc_1: "Препоръчваме ви да отседнете в самия хотел Hyatt Regency, където ще се проведат сватбата и тържеството. <a href=\"#\" class=\"todo-link\">Кликнете тук</a>, за да резервирате.",
     misc_title: "Полезна информация",
     gifts_title: "Подаръци",
-    gifts_body: "Живеем в чужбина и не можем да пренесем много неща, затова предпочитаме парични подаръци. Моля, без цветя!",
+    gifts_body: "Живеем в чужбина, затова бихме се затруднили с по-големи подаръци. Моля, без цветя!",
     q_title: "Въпроси?",
     q_sophie: "WhatsApp на Софи:",
     q_mitko: "WhatsApp на Митко:",
