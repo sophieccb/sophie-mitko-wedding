@@ -136,26 +136,48 @@ function sendConfirmation_(data) {
   ].filter(line => line !== null).join("\n");
 
   // Styled version, in the website's colours and font
+  // Light colours are inline (every email app shows them). Email apps in dark mode
+  // that understand the <style> block (Apple Mail, Outlook) switch to the dark
+  // colours below instead of auto-darkening the cream into a murky grey.
   const ink = "#7E8CA2", text = "#6F7A8C";
   const rowHtml = rows.map(([k, v]) =>
-    `<tr><td style="padding:6px 14px 6px 0;color:${ink};font-style:italic;font-weight:bold;vertical-align:top;white-space:nowrap">${esc_(k)}</td>` +
-    `<td style="padding:6px 0;color:${text};vertical-align:top">${esc_(limit_(v)).replace(/\n/g, "<br>")}</td></tr>`
+    `<tr><td class="ink" style="padding:6px 14px 6px 0;color:${ink};font-style:italic;font-weight:bold;vertical-align:top;white-space:nowrap">${esc_(k)}</td>` +
+    `<td class="txt" style="padding:6px 0;color:${text};vertical-align:top">${esc_(limit_(v)).replace(/\n/g, "<br>")}</td></tr>`
   ).join("");
+  const darkCss = `
+    :root { color-scheme: light dark; supported-color-schemes: light dark; }
+    @media (prefers-color-scheme: dark) {
+      .bg { background:#1C2029 !important; }
+      .card { background:#262B36 !important; border-color:#3A4150 !important; }
+      .rule { background:#3A4150 !important; }
+      .ink, .ink a { color:#AEBBD0 !important; }
+      .txt { color:#C8CFDB !important; }
+    }
+    [data-ogsc] .bg { background:#1C2029 !important; }
+    [data-ogsc] .card { background:#262B36 !important; border-color:#3A4150 !important; }
+    [data-ogsc] .rule { background:#3A4150 !important; }
+    [data-ogsc] .ink, [data-ogsc] .ink a { color:#AEBBD0 !important; }
+    [data-ogsc] .txt { color:#C8CFDB !important; }`;
   const html =
-`<div style="background:#FAF8EF;padding:32px 16px;font-family:'Playfair Display',Georgia,serif;">
-  <div style="max-width:520px;margin:0 auto;background:#FFFFFF;border:1px solid #DDE1E8;border-radius:20px;padding:36px 32px;text-align:center;">
-    <div style="font-style:italic;font-weight:bold;font-size:30px;color:${ink};letter-spacing:-1px;">${esc_(t.names)}</div>
-    <div style="font-style:italic;font-size:16px;color:${ink};margin-top:2px;">14.08.2027</div>
-    <div style="width:60px;height:1px;background:#C9D0DA;margin:22px auto;"></div>
-    <p style="font-size:17px;color:${text};margin:0 0 14px;">${esc_(t.hello(firstName))}</p>
-    <p style="font-size:17px;line-height:1.55;color:${text};margin:0 0 24px;">${esc_(coming ? t.yes : t.no)}</p>
-    <p style="font-style:italic;font-weight:bold;color:${ink};font-size:17px;margin:0 0 8px;">${esc_(t.summary)}</p>
+`<!DOCTYPE html><html><head>
+<meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark">
+<style>${darkCss}</style>
+</head><body style="margin:0;padding:0;">
+<div class="bg" style="background:#FAF8EF;padding:32px 16px;font-family:'Playfair Display',Georgia,serif;">
+  <div class="card" style="max-width:520px;margin:0 auto;background:#FFFFFF;border:1px solid #DDE1E8;border-radius:20px;padding:36px 32px;text-align:center;">
+    <div class="ink" style="font-style:italic;font-weight:bold;font-size:30px;color:${ink};letter-spacing:-1px;">${esc_(t.names)}</div>
+    <div class="ink" style="font-style:italic;font-size:16px;color:${ink};margin-top:2px;">14.08.2027</div>
+    <div class="rule" style="width:60px;height:1px;background:#C9D0DA;margin:22px auto;"></div>
+    <p class="txt" style="font-size:17px;color:${text};margin:0 0 14px;">${esc_(t.hello(firstName))}</p>
+    <p class="txt" style="font-size:17px;line-height:1.55;color:${text};margin:0 0 24px;">${esc_(coming ? t.yes : t.no)}</p>
+    <p class="ink" style="font-style:italic;font-weight:bold;color:${ink};font-size:17px;margin:0 0 8px;">${esc_(t.summary)}</p>
     <table style="margin:0 auto 24px;font-size:15px;text-align:left;border-collapse:collapse;">${rowHtml}</table>
-    <p style="font-size:14px;line-height:1.5;color:${text};margin:0 0 20px;">${esc_(t.change)}</p>
-    ${SITE_URL ? `<p style="margin:0 0 20px;"><a href="${esc_(SITE_URL)}" style="color:${ink};">${esc_(t.site)}</a></p>` : ""}
-    <p style="font-style:italic;color:${ink};font-size:16px;margin:0;">${esc_(t.signoff)}<br><b>${esc_(t.names)}</b></p>
+    <p class="txt" style="font-size:14px;line-height:1.5;color:${text};margin:0 0 20px;">${esc_(t.change)}</p>
+    ${SITE_URL ? `<p class="ink" style="margin:0 0 20px;"><a href="${esc_(SITE_URL)}" style="color:${ink};">${esc_(t.site)}</a></p>` : ""}
+    <p class="ink" style="font-style:italic;color:${ink};font-size:16px;margin:0;">${esc_(t.signoff)}<br><b>${esc_(t.names)}</b></p>
   </div>
-</div>`;
+</div>
+</body></html>`;
 
   MailApp.sendEmail({
     to: to,
