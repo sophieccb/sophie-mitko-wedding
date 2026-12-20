@@ -233,7 +233,8 @@
   .timeline span:last-child { padding: 6px 0; }
 
   /* ---------- RSVP ---------- */
-  .rsvp h2 { margin-bottom: 28px; }
+  .rsvp h2 { margin-bottom: 10px; }
+  .rsvp .reply-by { margin-bottom: 28px; }
 
   /* ---------- RSVP form ---------- */
   [hidden] { display: none !important; }
@@ -503,12 +504,12 @@
   <div class="illus-slot"><img class="illus balloon" src="images/balloon.png" width="242" height="368" style="--h:158px" alt=""></div>
   <h2 id="travel-title" data-i18n="travel_title">Travel</h2>
 
-  <h3 data-i18n="abroad_title">Arriving from abroad</h3>
-  <p data-i18n="abroad_1">For those travelling from outside the country, thank you so much for making the extra effort to join us on our special day. We appreciate it tremendously!</p>
-  <p data-i18n="abroad_2">Sofia Airport is the closest airport to the venue, which always has taxis to take you wherever you’re staying. <a href="#contacts">Contact Mitko</a> if you need special arrangements.</p>
-
   <h3 data-i18n="acc_title">Accommodation</h3>
   <p data-i18n="acc_1">We recommend staying at the Hyatt Regency itself, where the wedding and reception will take place. <a href="#" class="todo-link">Click here</a> to book.</p>
+
+  <h3 data-i18n="abroad_title">Arriving from abroad</h3>
+  <p data-i18n="abroad_1">For those travelling from outside the country, thank you so much for making the extra effort to join us on our special day. We appreciate it tremendously!</p>
+  <p data-i18n="abroad_2">Sofia Airport is the closest airport to the venue. You can arrange travel to and from there in the same form as the one used to book accommodation – <a href="#" class="todo-link">here’s the link</a> if you missed it.</p>
 
   <h3 data-i18n="park_title">Parking</h3>
   <p data-i18n="park_body">On-site parking is available.</p>
@@ -538,6 +539,7 @@
 <section class="section rsvp" data-reveal id="rsvp" aria-labelledby="rsvp-title">
   <div class="illus-slot"><img class="illus envelope" src="images/envelope.png" width="327" height="191" style="--h:96px" alt=""></div>
   <h2 id="rsvp-title" data-i18n="rsvp_short">R.S.V.P.</h2>
+  <p class="reply-by" data-i18n="rsvp_by">Please reply by 1 March 2027.</p>
 
   <div class="rsvp-card">
   <form class="rsvp-form" id="rsvp-form" novalidate>
@@ -639,6 +641,7 @@
     std_venue: "Хаят Риджънси<br>Правец, България",
     std_time: "От 16:00 ч. до късно",
     rsvp_short: "Потвърдете",
+    rsvp_by: "Моля, отговорете до 1 март 2027 г.",
     day_title: "Сватбеният ден",
     itin_title: "Програма",
     t1: "16:00", e1: "Коктейл за добре дошли",
@@ -650,7 +653,7 @@
     travel_title: "Пътуване",
     abroad_title: "Пристигане от чужбина",
     abroad_1: "На всички, които пътуват от чужбина – огромно благодарим, че полагате допълнителни усилия, за да бъдете с нас в този специален ден. Наистина го оценяваме!",
-    abroad_2: "Летище София е най-близкото летище до мястото на сватбата и там винаги има таксита, които да ви откарат до мястото, където сте отседнали. <a href=\"#contacts\">Свържете се с Митко</a>, ако имате нужда от специална уредба.",
+    abroad_2: "Летище София е най-близкото летище до мястото на сватбата. Можете да заявите транспорт до и от него в същия формуляр, чрез който се резервира настаняването – <a href=\"#\" class=\"todo-link\">ето линка</a>, ако сте го пропуснали.",
     acc_title: "Настаняване",
     acc_1: "Препоръчваме ви да отседнете в самия хотел Хаят Риджънси, където ще се проведат сватбата и тържеството. <a href=\"#\" class=\"todo-link\">Кликнете тук</a>, за да резервирате.",
     misc_title: "Други",
@@ -925,6 +928,7 @@
   // Listens on the whole page, because switching language rebuilds some links.
   document.addEventListener("click", e => {
     const link = e.target.closest('a[href^="#"]');
+    if (link && link.classList.contains("todo-link")) return e.preventDefault();   // no address yet: stay put
     const id = link && link.getAttribute("href").slice(1);
     const target = id && document.getElementById(id);
     if (!target) return;
