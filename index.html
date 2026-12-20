@@ -3,18 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Keep the cream design in dark mode: stops phones and in-app browsers from auto-darkening it -->
+<meta name="color-scheme" content="only light">
 <title>Sophie &amp; Dimitar</title>
 <meta name="description" content="Save the date: Sophie & Dimitar are getting married on the 14th of August 2027 at the Hyatt Regency, Pravets.">
 <meta name="theme-color" content="#FAF8EF">
 
 <!-- Link preview (WhatsApp, iMessage, etc.).
      Once the site is live, replace "images/share.jpg" with the full address,
-     e.g. https://your-domain.com/images/share.jpg – WhatsApp needs the full URL. -->
+     e.g. https://sophiemitko.com/images/share.jpg – WhatsApp needs the full URL. -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sophie & Dimitar">
 <meta property="og:description" content="Save the date – 14th of August 2027, Hyatt Regency, Pravets">
-<meta property="og:url" content="https://sophieccb.github.io/sophie-mitko-wedding/">
-<meta property="og:image" content="https://sophieccb.github.io/sophie-mitko-wedding/images/share.jpg">
+<meta property="og:url" content="https://sophiemitko.com/">
+<meta property="og:image" content="https://sophiemitko.com/images/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -30,6 +32,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500;1,600;1,700;1,800&display=swap" rel="stylesheet">
 <style>
   :root {
+    color-scheme: only light;
     --cream: #FAF8EF;
     --ink: #7E8CA2;        /* headings, slate blue */
     --text: #8C97A8;       /* body copy */
@@ -188,7 +191,7 @@
   }
 
   .frame {
-    position: relative; width: 400px; max-width: 100%; aspect-ratio: 975/1301; flex-shrink: 0;
+    position: relative; width: 420px; max-width: 100%; aspect-ratio: 975/1301; flex-shrink: 0;
     container-type: inline-size;   /* lets the text scale with the frame */
   }
   .frame > img { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -204,8 +207,9 @@
   .frame-text h2 { font-size: 9cqw; margin-bottom: 4cqw; }
   .frame-text p + p { margin-top: 3cqw; }
   .frame-text .btn { margin-top: 5cqw; font-size: 4.75cqw; padding: 2.5cqw 6cqw 3cqw; }
-  html:lang(bg) .frame-text { font-size: 4cqw; }
-  html:lang(bg) .frame-text h2 { font-size: 6cqw; }
+  /* Bulgarian runs longer: slightly smaller type, title dropped a little lower into the wider part of the ribbon */
+  html:lang(bg) .frame-text { font-size: 3.8cqw; padding-top: 27%; }
+  html:lang(bg) .frame-text h2 { font-size: 5.4cqw; }
 
   /* ---------- Itinerary timeline ---------- */
   .timeline {
@@ -233,8 +237,8 @@
   .timeline span:last-child { padding: 6px 0; }
 
   /* ---------- RSVP ---------- */
-  .rsvp h2 { margin-bottom: 10px; }
-  .rsvp .reply-by { margin-bottom: 28px; }
+  .rsvp h2 { margin-bottom: 8px; }
+  .rsvp-by { margin: 0 0 28px; font-style: italic; color: var(--ink); }
 
   /* ---------- RSVP form ---------- */
   [hidden] { display: none !important; }
@@ -368,11 +372,11 @@
     .illus { height: calc(var(--h) * .82); }
     /* Ribbon frame grows past the screen edges so it never covers the text */
     .std { overflow-x: clip; }
-    .frame { width: 140vw; max-width: none; }
+    .frame { width: 147vw; max-width: none; }
     /* the frame overflows the screen here, so size text to the screen (vw), not the frame */
     .frame-text { padding: 14% calc(20vw + 22px) 4%; font-size: 4.4vw; }
     .frame-text h2 { font-size: 8.2vw; margin-bottom: 7vw; }
-    html:lang(bg) .frame-text { font-size: 4.1vw; }
+    html:lang(bg) .frame-text { font-size: 4.1vw; padding-top: 14%; }
     html:lang(bg) .frame-text h2 { font-size: 6.2vw; }
     .frame-text p + p { margin-top: 5vw; }
     .frame-text .btn { font-size: 4.6vw; margin-top: 9vw; padding: 2.6vw 6vw 3vw; }
@@ -456,7 +460,7 @@
   <h1 class="names" data-i18n="names">Sophie &amp; Dimitar</h1>
   <p class="hero-date">14.08.2027</p>
   <nav class="lang" aria-label="Language">
-    <button type="button" data-lang="en" aria-pressed="true">English</button><span> / </span><button type="button" data-lang="bg" aria-pressed="false">български</button>
+    <button type="button" data-lang="en" aria-pressed="true">English</button><span> / </span><button type="button" data-lang="bg" aria-pressed="false">Български</button>
   </nav>
 </header>
 
@@ -523,7 +527,7 @@
   <h2 id="misc-title" data-i18n="misc_title">Miscellaneous</h2>
 
   <h3 data-i18n="gifts_title">Gifts</h3>
-  <p data-i18n="gifts_body">We live abroad, so we can’t take anything with us. Therefore, cash is much preferred. Please no flowers!</p>
+  <p data-i18n="gifts_body">We live abroad, so big, bulky presents might prove difficult for us. Please no flowers!</p>
 
   <h3 id="contacts" data-i18n="q_title">Questions?</h3>
   <p><span data-i18n="q_sophie">Sophie’s WhatsApp:</span> <a href="https://wa.me/447774006563" target="_blank" rel="noopener">+44&nbsp;7774&nbsp;006563</a><br>
@@ -539,7 +543,7 @@
 <section class="section rsvp" data-reveal id="rsvp" aria-labelledby="rsvp-title">
   <div class="illus-slot"><img class="illus envelope" src="images/envelope.png" width="327" height="191" style="--h:96px" alt=""></div>
   <h2 id="rsvp-title" data-i18n="rsvp_short">R.S.V.P.</h2>
-  <p class="reply-by" data-i18n="rsvp_by">Please reply by 1 March 2027.</p>
+  <p class="rsvp-by" data-i18n="rsvp_by">Please reply by 1 March 2027.</p>
 
   <div class="rsvp-card">
   <form class="rsvp-form" id="rsvp-form" novalidate>
@@ -636,35 +640,34 @@
   // DRAFT Bulgarian translations – please have a native speaker check these.
   const bg = {
     names: "Софи &amp; Димитър",
-    std_title: "Запазете датата!",
+    std_title: "Отбележете датата!",
     std_date: "14 август 2027 г.",
-    std_venue: "Хаят Риджънси<br>Правец, България",
-    std_time: "От 16:00 ч. до късно",
-    rsvp_short: "Потвърдете",
-    rsvp_by: "Моля, отговорете до 1 март 2027 г.",
+    std_venue: "Hyatt Regency<br>Правец, България",
+    std_time: "От 16:00 ч. до когато издържим",
+    rsvp_short: "Потвърдете присъствие",
     day_title: "Сватбеният ден",
     itin_title: "Програма",
-    t1: "16:00", e1: "Коктейл за добре дошли",
+    t1: "16:00", e1: "Посрещане на гостите",
     t2: "17:00", e2: "Церемония",
     t3: "17:30", e3: "Снимки и поздравления",
-    t4: "18:45", e4: "Вечеря",
+    t4: "18:45", e4: "Празнична вечеря",
     dress_title: "Облекло",
-    dress_body: "Официално облекло. Цветовете на сватбата са пастелно синьо и жълто, но не е задължително да се придържате към тях. Облечете това, в което се чувствате красиви!",
+    dress_body: "Официално облекло. Цветовете на сватбата са пастелно синьо и жълто, но не е задължително да се придържате към тях. Най-важното е да се чувствате красиви и удобно!",
     travel_title: "Пътуване",
     abroad_title: "Пристигане от чужбина",
-    abroad_1: "На всички, които пътуват от чужбина – огромно благодарим, че полагате допълнителни усилия, за да бъдете с нас в този специален ден. Наистина го оценяваме!",
+    abroad_1: "На всички, които идват от чужбина – огромно благодаря, че ще изминете целия този път, за да бъдете с нас в този специален ден. Това означава много за нас!",
     abroad_2: "Летище София е най-близкото летище до мястото на сватбата. Можете да заявите транспорт до и от него в същия формуляр, чрез който се резервира настаняването – <a href=\"#\" class=\"todo-link\">ето линка</a>, ако сте го пропуснали.",
     acc_title: "Настаняване",
-    acc_1: "Препоръчваме ви да отседнете в самия хотел Хаят Риджънси, където ще се проведат сватбата и тържеството. <a href=\"#\" class=\"todo-link\">Кликнете тук</a>, за да резервирате.",
-    misc_title: "Други",
+    acc_1: "Препоръчваме ви да отседнете в самия хотел Hyatt Regency, където ще се проведат сватбата и тържеството. <a href=\"#\" class=\"todo-link\">Кликнете тук</a>, за да резервирате.",
+    misc_title: "Полезна информация",
     gifts_title: "Подаръци",
-    gifts_body: "Живеем в чужбина и не можем да вземем много с нас, затова предпочитаме парични подаръци. Моля, без цветя!",
+    gifts_body: "Живеем в чужбина, затова бихме се затруднили с по-големи подаръци. Моля, без цветя!",
     q_title: "Въпроси?",
     q_sophie: "WhatsApp на Софи:",
     q_mitko: "WhatsApp на Митко:",
     park_title: "Паркиране",
-    park_body: "На място има паркинг.",
-    dayof_title: "Контакт в деня на сватбата",
+    park_body: "Хотелът разполага с паркинг.",
+    dayof_title: "За връзка в деня на сватбата",
     dayof_body: "WhatsApp на Венелина:",
     rsvp_btn: "Изпратете отговора",
     f_name: "Вашето име",
@@ -673,21 +676,22 @@
     f_no: "Не",
     f_email: "Имейл",
     f_guests: "Колко гости ще доведете?",
-    f_guests_hint: "Без вас",
+    f_guests_hint: "Без да броите себе си",
     f_guest_names: "Имената им",
     f_meal: "Основно ястие",
-    f_meal_hint: "Моля, изберете за всеки човек",
-    f_diet: "Имате ли алергии или непоносимости?",
+    f_meal_hint: "Моля, изберете за всеки гост",
+    f_diet: "Имате ли хранителни алергии или непоносимост?",
     f_diet_hint: "За вас или някой от гостите ви",
     f_diet_no: "Не",
     f_diet_yes: "Да",
-    f_diet_details: "Моля, разкажете ни повече",
-    f_msg: "Послание за младоженците",
+    f_diet_details: "Моля, уточнете",
+    f_msg: "Пожелание към младоженците",
     f_optional: "По желание",
     ph_name: "Име и фамилия",
     ph_diet: "напр. ядки, глутен, ракообразни…",
     ph_msg: "Напишете нещо мило…",
-    footer: "До скоро на 14 август!"
+    footer: "Ще се видим на 14 август!",
+    rsvp_by: "Молим да потвърдите до 1 март 2027 г."
   };
 
   // Text the form creates on the fly (both languages)
@@ -732,7 +736,6 @@
     if (window.refreshCountdown) window.refreshCountdown();
     document.querySelectorAll(".lang button").forEach(b =>
       b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
-    try { localStorage.setItem("lang", lang); } catch (e) {}
   }
   // Switching language: text blurs and fades out, swaps while hidden, then drifts back into focus
   let swapping = false;
@@ -748,8 +751,20 @@
     }, 380);
   }
   document.querySelectorAll(".lang button").forEach(b =>
-    b.addEventListener("click", () => switchLang(b.dataset.lang)));
-  try { if (localStorage.getItem("lang") === "bg") setLang("bg"); } catch (e) {}
+    b.addEventListener("click", () => {
+      switchLang(b.dataset.lang);
+      // remember only a language the guest picked themselves
+      try { localStorage.setItem("lang", b.dataset.lang); } catch (e) {}
+    }));
+  // First visit: Bulgarian if the device is set to Bulgaria's time zone, English everywhere else.
+  // A language the guest picked before always wins.
+  (function initialLang() {
+    let saved = null, inBulgaria = false;
+    try { saved = localStorage.getItem("lang"); } catch (e) {}
+    try { inBulgaria = Intl.DateTimeFormat().resolvedOptions().timeZone === "Europe/Sofia"; } catch (e) {}
+    const start = saved === "bg" || saved === "en" ? saved : (inBulgaria ? "bg" : "en");
+    if (start === "bg") setLang("bg");
+  })();
 
   // ---- R.S.V.P. form ----
   // Where replies are sent: your Google Sheet's Apps Script "Web app URL"
