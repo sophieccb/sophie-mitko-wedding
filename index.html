@@ -65,6 +65,7 @@
   }
   /* Cyrillic letters are wider, so -12% makes them collide: loosen titles in Bulgarian */
   /* Cyrillic names are wider – allow them to shrink a bit more on small phones so they stay on one line */
+  html:lang(bg) .en-only { display: none; }
   html:lang(bg) .names { letter-spacing: -0.05em; word-spacing: 0.06em; font-size: clamp(34px, 10.5vw, 112px); }
   html:lang(bg) :is(h2, h3, .btn, .footer p, .timeline time) { letter-spacing: -0.04em; word-spacing: 0.06em; }
   h1, h2, h3 { text-wrap: balance; }
@@ -509,7 +510,7 @@
   <p data-i18n="dress_body">Black tie optional or formal. The wedding colours are pastel blue and yellow, but you don’t need to stick to a theme. Wear whatever makes you feel beautiful!</p>
 
   <h3 data-i18n="food_title">Food</h3>
-  <p data-i18n="food_body">We haven’t chosen the final menu yet. Pick your favourite from meat, fish, or vegetarian and hope for the best!</p>
+  <p data-i18n="food_body">We haven’t chosen the final menu yet. Pick your favourite from vegetarian, vegan, or meat and hope for the best!</p>
 </section>
 
 <div class="divider" aria-hidden="true"><span></span></div>
@@ -520,11 +521,11 @@
   <h2 id="travel-title" data-i18n="travel_title">Travel</h2>
 
   <h3 data-i18n="acc_title">Accommodation</h3>
-  <p data-i18n="acc_1">We recommend staying at the Hyatt Regency itself, where the wedding and reception will take place. <a href="#" class="todo-link">Click here</a> to book.</p>
+  <p data-i18n="acc_1">We recommend staying at the Hyatt Regency itself, where the wedding and reception will take place. <a href="https://hm.cic-pco.com/wedding2027" target="_blank" rel="noopener">Click here</a> to book.</p>
 
   <h3 data-i18n="abroad_title">Arriving from abroad</h3>
   <p data-i18n="abroad_1">For those travelling from outside the country, thank you so much for making the extra effort to join us on our special day. We appreciate it tremendously!</p>
-  <p data-i18n="abroad_2">Sofia Airport is the closest airport to the venue. You can arrange travel to and from there in the same form as the one used to book accommodation – <a href="#" class="todo-link">here’s the link</a> if you missed it.</p>
+  <p data-i18n="abroad_2">Sofia Airport is the closest airport to the venue. You can arrange travel to and from there in the same form as the one used to book accommodation – <a href="https://hm.cic-pco.com/wedding2027" target="_blank" rel="noopener">here’s the link</a> if you missed it.</p>
 
   <h3 data-i18n="park_title">Parking</h3>
   <p data-i18n="park_body">On-site parking is available.</p>
@@ -539,6 +540,12 @@
 
   <h3 data-i18n="gifts_title">Gifts</h3>
   <p data-i18n="gifts_body">We live abroad, so big, bulky presents might prove difficult for us. Please no flowers!</p>
+
+  <!-- English only: hidden on the Bulgarian version -->
+  <div class="en-only">
+    <h3>Booking form error?</h3>
+    <p>If you see a “Website not allowed” error when trying to access the booking form, go onto a laptop or computer to fill the form instead. This should fix the issue. Sorry for any inconvenience!</p>
+  </div>
 
   <h3 id="contacts" data-i18n="q_title">Questions?</h3>
   <p><span data-i18n="q_sophie">Sophie’s WhatsApp:</span> <a href="https://wa.me/447774006563" target="_blank" rel="noopener">+44&nbsp;7774&nbsp;006563</a><br>
@@ -665,13 +672,13 @@
     dress_title: "Облекло",
     dress_body: "Официално облекло. Цветовете на сватбата са пастелно синьо и жълто, но не е задължително да се придържате към тях. Най-важното е да се чувствате красиви и удобно!",
     food_title: "Храна",
-    food_body: "Все още не сме избрали финалното меню. Изберете любимото си от месо, риба или вегетарианско и се доверете на нашия вкус!",
+    food_body: "Все още не сме избрали финалното меню. Изберете любимото си от вегетарианско, веганско или месо и се доверете на нашия вкус!",
     travel_title: "Пътуване",
     abroad_title: "Пристигане от чужбина",
     abroad_1: "На всички, които идват от чужбина – огромно благодаря, че ще изминете целия този път, за да бъдете с нас в този специален ден. Това означава много за нас!",
-    abroad_2: "Летище София е най-близкото летище до мястото на сватбата. Можете да заявите транспорт до и от него в същия формуляр, чрез който се резервира настаняването – <a href=\"#\" class=\"todo-link\">ето линка</a>, ако сте го пропуснали.",
+    abroad_2: "Летище София е най-близкото летище до мястото на сватбата. Можете да заявите транспорт до и от него в същия формуляр, чрез който се резервира настаняването – <a href=\"https://hm.cic-pco.com/wedding2027\" target=\"_blank\" rel=\"noopener\">ето линка</a>, ако сте го пропуснали.",
     acc_title: "Настаняване",
-    acc_1: "Препоръчваме ви да отседнете в самия хотел Hyatt Regency, където ще се проведат сватбата и тържеството. <a href=\"#\" class=\"todo-link\">Кликнете тук</a>, за да резервирате.",
+    acc_1: "Препоръчваме ви да отседнете в самия хотел Hyatt Regency, където ще се проведат сватбата и тържеството. <a href=\"https://hm.cic-pco.com/wedding2027\" target=\"_blank\" rel=\"noopener\">Кликнете тук</a>, за да резервирате.",
     misc_title: "Полезна информация",
     gifts_title: "Подаръци",
     gifts_body: "Живеем в чужбина, затова бихме се затруднили с по-големи подаръци. Моля, без цветя!",
@@ -712,7 +719,7 @@
     en: {
       guest: n => `Guest ${n} – full name`,
       you: "You", guestN: n => `Guest ${n}`,
-      meals: { meat: "Meat", fish: "Fish", veg: "Vegetarian" },
+      meals: { veg: "Vegetarian", vegan: "Vegan", meat: "Meat" },
       sending: "Sending…",
       thanksYes: name => `Thank you, ${name}! We can’t wait to celebrate with you.`,
       thanksNo: name => `Thank you, ${name}. We’ll miss you – and we’ll raise a glass to you!`,
@@ -723,7 +730,7 @@
     bg: {
       guest: n => `Гост ${n} – име и фамилия`,
       you: "Вие", guestN: n => `Гост ${n}`,
-      meals: { meat: "Месо", fish: "Риба", veg: "Вегетарианско" },
+      meals: { veg: "Вегетарианско", vegan: "Веганско", meat: "Месо" },
       sending: "Изпращане…",
       thanksYes: name => `Благодарим ви, ${name}! Нямаме търпение да празнуваме заедно.`,
       thanksNo: name => `Благодарим ви, ${name}. Ще ни липсвате – ще вдигнем тост за вас!`,
@@ -817,8 +824,8 @@
       if (e.target.id === "f-name" || e.target.closest("#guest-names")) labelMeals();
     });
 
-    // Main course: a row of Meat / Fish / Vegetarian for you and each guest
-    const MEALS = ["meat", "fish", "veg"];
+    // Main course: a row of Vegetarian / Vegan / Meat for you and each guest
+    const MEALS = ["veg", "vegan", "meat"];
     function buildMeals() {
       const picked = [...mealRows.querySelectorAll(".meal-row")].map(r => (r.querySelector("input:checked") || {}).value);
       mealRows.innerHTML = "";
@@ -915,7 +922,7 @@
         guests_count: attending ? count : 0,
         guest_names: attending ? guestNames.join(", ") : "",
         meals: attending ? [...mealRows.querySelectorAll(".meal-row")].map((row, i) =>
-          `${i === 0 ? fd.get("name").trim() : guestNames[i - 1]}: ${{ meat: "Meat", fish: "Fish", veg: "Vegetarian" }[row.querySelector("input:checked").value]}`).join("; ") : "",
+          `${i === 0 ? fd.get("name").trim() : guestNames[i - 1]}: ${{ veg: "Vegetarian", vegan: "Vegan", meat: "Meat" }[row.querySelector("input:checked").value]}`).join("; ") : "",
         dietary: attending ? (fd.get("dietary") === "yes" ? "Yes" : "No") : "",
         dietary_details: attending && fd.get("dietary") === "yes" ? fd.get("dietary_details").trim() : "",
         message: (fd.get("message") || "").trim(),
@@ -956,7 +963,6 @@
   // Listens on the whole page, because switching language rebuilds some links.
   document.addEventListener("click", e => {
     const link = e.target.closest('a[href^="#"]');
-    if (link && link.classList.contains("todo-link")) return e.preventDefault();   // no address yet: stay put
     const id = link && link.getAttribute("href").slice(1);
     const target = id && document.getElementById(id);
     if (!target) return;

@@ -119,7 +119,7 @@ function sendConfirmation_(data) {
   if (coming) {
     rows.push([t.guests, String(Number(data.guests_count) || 0)]);
     if (data.guest_names) rows.push([t.guestNames, data.guest_names]);
-    if (data.meals) rows.push([t.meals, data.language === "Bulgarian" ? String(data.meals).replace(/Meat/g, "Месо").replace(/Fish/g, "Риба").replace(/Vegetarian/g, "Вегетарианско") : data.meals]);
+    if (data.meals) rows.push([t.meals, data.language === "Bulgarian" ? String(data.meals).replace(/Vegetarian/g, "Вегетарианско").replace(/Vegan/g, "Веганско").replace(/Meat/g, "Месо") : data.meals]);
     rows.push([t.dietary, data.dietary === "Yes" ? (data.dietary_details || t.yesWord) : t.none]);
   }
   if (data.message) rows.push([t.message, data.message]);
